@@ -1,0 +1,118 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+*/
+@import "https://cdn.tailwindcss.com";
+
+:root {
+  /* Official Google Brand Colors */
+  /* Primary Actions & Selection (Blue) */
+  --color-accent: #4285F4;
+  --color-accent-hover: #1976D2; /* Darker Blue for hover */
+  --color-accent-soft: #E3F2FD;
+  
+  --color-selection: #4285F4;
+  --color-selection-soft: #E3F2FD;
+
+  /* Informational / AI (Yellow) */
+  --color-info: #FBBC05;
+  --color-info-soft: #FFFDE7;
+
+  /* Destructive / Errors (Red) */
+  --color-destructive: #EA4335;
+  --color-destructive-soft: #FFEBEE;
+
+  /* Success / Confirmation (Green) */
+  --color-success: #34A853;
+  --color-success-soft: #E8F5E9;
+  
+  /* Neutrals */
+  --color-background: #fdfdfe; /* Almost white */
+  --color-surface: #ffffff;
+  --color-border: #e2e8f0;
+
+  --color-text-primary: #111827;
+  --color-text-secondary: #6b7280;
+  --color-text-tertiary: #9ca3af;
+}
+
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Glassmorphism Panel Style */
+.glass-panel {
+  background-color: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(226, 232, 240, 0.6);
+}
+
+/* Custom Checkbox for Realism Engine */
+.toggle-checkbox {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  background-color: #e2e8f0;
+  border-radius: 9999px;
+  position: relative;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+.toggle-checkbox::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border-radius: 9999px;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.2s ease-in-out;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.toggle-checkbox:checked {
+  background-color: var(--color-accent);
+}
+.toggle-checkbox:checked::before {
+  transform: translateX(16px);
+}
+
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+@keyframes zoom-in {
+  from { transform: scale(0.98); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.animate-zoom-in {
+  animation: zoom-in 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
